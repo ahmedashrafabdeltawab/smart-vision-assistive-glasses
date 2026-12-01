@@ -1,0 +1,11 @@
+opencv-python
+ultralytics
+numpy
+pillow
+SpeechRecognition
+PyAudio
+simpleaudio
+pyttsx3
+deep-translator
+ollama
+google-genai
