@@ -1,11 +1,20 @@
+# vision
 opencv-python
 ultralytics
 numpy
 pillow
-SpeechRecognition
-PyAudio
+# speech in (Egyptian-Arabic ASR + voiceprint lock)
+transformers
+torch
+sounddevice
+noisereduce
+resemblyzer
+# speech out
+google-genai
+edge-tts
+pygame
 simpleaudio
 pyttsx3
-deep-translator
+# menu OCR + translation
 ollama
-google-genai
+deep-translator

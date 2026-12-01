@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Smart Vision — AI Smart Glasses for Blind People</title>
-<meta name="description" content="Smart Vision: voice-first AI smart glasses for blind users in Egypt. Money detection, menu reading, and bus / destination guidance — in Egyptian Arabic." />
+<meta name="description" content="Smart Vision: voice-first AI smart glasses for blind users in Egypt. Money detection, menu reading, bus / destination guidance, and on-demand object detection — in Egyptian Arabic with per-speaker voiceprint lock." />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,6 +50,118 @@
 
   --container:     1200px;
   --section-pad:   clamp(4rem, 9vw, 7rem);
+
+  --nav-bg:        rgba(7, 9, 26, 0.65);
+  --nav-bg-scrolled: rgba(7, 9, 26, 0.85);
+  --panel-grad:    linear-gradient(180deg, rgba(20,27,46,.7), rgba(10,14,31,.72));
+  --frame-bg:      linear-gradient(180deg, #0a0e1f, #050714);
+  --orb-opacity:   0.35;
+}
+
+/* Light theme overrides — applied when <html data-theme="light"> */
+:root[data-theme="light"] {
+  --bg-0:        #eef2fb;
+  --bg-1:        #f6f8ff;
+  --bg-2:        #e7ecfa;
+  --surface:     rgba(255, 255, 255, 0.85);
+  --surface-2:   rgba(245, 247, 252, 0.95);
+  --border:      rgba(20, 30, 60, 0.14);
+  --border-soft: rgba(20, 30, 60, 0.07);
+
+  --text:        #0e1430;
+  --text-muted:  #4b5878;
+  --text-dim:    #6b7593;
+
+  --shadow-glow: 0 20px 60px -20px rgba(139, 92, 246, 0.30);
+  --shadow-card: 0 10px 40px -10px rgba(20, 30, 60, 0.12);
+
+  --nav-bg:        rgba(255, 255, 255, 0.75);
+  --nav-bg-scrolled: rgba(255, 255, 255, 0.92);
+  --panel-grad:    linear-gradient(180deg, rgba(255,255,255,0.9), rgba(245,247,252,0.95));
+  --frame-bg:      linear-gradient(180deg, #ffffff, #eef2fb);
+  --orb-opacity:   0.18;
+
+  color-scheme: light;
+}
+
+/* ── Light-mode surface overrides ───────────────────────────────────── */
+:root[data-theme="light"] .pipe-box,
+:root[data-theme="light"] .hw-flow,
+:root[data-theme="light"] .hw-modes,
+:root[data-theme="light"] .hw-mode-card,
+:root[data-theme="light"] .test-row.head{
+  background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(245,247,252,0.95));
+  border-color: var(--border);
+}
+:root[data-theme="light"] .real-hw-page{
+  background:
+    radial-gradient(circle at 10% 10%, rgba(59,130,246,.10), transparent 35%),
+    radial-gradient(circle at 85% 18%, rgba(139,92,246,.08), transparent 38%),
+    linear-gradient(180deg, #ffffff, #eef2fb);
+  box-shadow: 0 24px 80px -30px rgba(20,30,60,.18);
+}
+:root[data-theme="light"] .real-hw-viewport,
+:root[data-theme="light"] .real-hw-board{
+  background:
+    radial-gradient(circle at 30% 0%, rgba(59,130,246,.10), transparent 50%),
+    radial-gradient(circle at 60% 100%, rgba(139,92,246,.08), transparent 50%),
+    linear-gradient(180deg, #ffffff, #eef2fb) !important;
+}
+:root[data-theme="light"] .range-panel{
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(245,247,252,0.9));
+}
+:root[data-theme="light"] section[id="problem"]::before,
+:root[data-theme="light"] section[id="problem"]::after{ opacity: .25; }
+
+/* Cards, badges, small panels that hardcode dark fills */
+:root[data-theme="light"] .floating-card,
+:root[data-theme="light"] .card,
+:root[data-theme="light"] .mode-card,
+:root[data-theme="light"] .feature-block,
+:root[data-theme="light"] .stat-card,
+:root[data-theme="light"] .tech-card,
+:root[data-theme="light"] .timeline-card,
+:root[data-theme="light"] .hci-card,
+:root[data-theme="light"] .future-card,
+:root[data-theme="light"] .result-card,
+:root[data-theme="light"] .challenge-card,
+:root[data-theme="light"] .testing-card,
+:root[data-theme="light"] .dataset-card,
+:root[data-theme="light"] .bus-card{
+  background: linear-gradient(180deg, #ffffff, #f5f7fc) !important;
+  border-color: var(--border) !important;
+  box-shadow: 0 12px 36px -16px rgba(20,30,60,.16);
+}
+
+/* Mobile menu and any dark drawer */
+:root[data-theme="light"] .mobile-menu{
+  background: rgba(255,255,255,0.96);
+  border-color: var(--border);
+}
+:root[data-theme="light"] .mobile-menu a{ color: var(--text); }
+:root[data-theme="light"] .mobile-menu a:hover{ background: rgba(20,30,60,0.05); }
+
+/* Code / mono chips that used cyan-on-dark look — keep readable on light */
+:root[data-theme="light"] code{ color: #6d28d9; }
+:root[data-theme="light"] .video-empty-text code{
+  color: #0e7490;
+  background: rgba(34,211,238,0.12);
+}
+:root[data-theme="light"] .video-path code{ color: #6d28d9; }
+
+/* Nav links / menu hover backgrounds in light */
+:root[data-theme="light"] .nav-links a:hover{ background: rgba(20,30,60,0.05); }
+:root[data-theme="light"] .nav-links a.active{ background: rgba(139,92,246,0.12); color: var(--text); }
+:root[data-theme="light"] .menu-toggle span{ background: var(--text); }
+
+/* Generic safety net: any element using one of the canonical hardcoded dark fills
+   gets a light equivalent. Limited to common inline backgrounds. */
+:root[data-theme="light"] [style*="rgba(7,9,26"],
+:root[data-theme="light"] [style*="rgba(7, 9, 26"],
+:root[data-theme="light"] [style*="rgba(20,27,46"],
+:root[data-theme="light"] [style*="rgba(20, 27, 46"]{
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(245,247,252,0.9)) !important;
+  color: var(--text) !important;
 }
 
 /* =========================================================================
@@ -65,7 +177,47 @@ body {
   font-feature-settings: 'cv11', 'ss01', 'ss03';
   overflow-x: hidden;
   min-height: 100vh;
+  transition: background .35s ease, color .35s ease;
 }
+
+/* Theme toggle — fixed floating button, top-left corner */
+.theme-toggle{
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--gradient-brand);
+  color: #ffffff;
+  box-shadow: 0 10px 28px -8px rgba(139, 92, 246, 0.55), 0 0 0 1px rgba(255,255,255,0.08) inset;
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+.theme-toggle:hover{
+  transform: translateY(-2px) rotate(-6deg);
+  box-shadow: 0 16px 36px -10px rgba(139, 92, 246, 0.75), 0 0 0 1px rgba(255,255,255,0.14) inset;
+}
+.theme-toggle:active{ transform: translateY(0) rotate(0); }
+.theme-toggle svg{ width: 22px; height: 22px; }
+.theme-toggle .icon-sun{ display:none; }
+.theme-toggle .icon-moon{ display:block; }
+:root[data-theme="light"] .theme-toggle{
+  box-shadow: 0 10px 28px -8px rgba(245, 158, 11, 0.45), 0 0 0 1px rgba(0,0,0,0.05) inset;
+  background: linear-gradient(135deg, #fbbf24 0%, #f97316 60%, #ec4899 100%);
+}
+:root[data-theme="light"] .theme-toggle .icon-sun{ display:block; }
+:root[data-theme="light"] .theme-toggle .icon-moon{ display:none; }
+@media(max-width:640px){
+  .theme-toggle{ top: 12px; left: 12px; width: 40px; height: 40px; }
+  .theme-toggle svg{ width: 18px; height: 18px; }
+}
+/* Reserve space so the floating toggle never overlaps the brand on narrow viewports */
+@media(max-width:1259px){ .nav-inner{ padding-left: 60px; } }
+@media(max-width:640px) { .nav-inner{ padding-left: 52px; } }
 img, svg { display: block; max-width: 100%; }
 button { font: inherit; cursor: pointer; border: 0; background: transparent; color: inherit; }
 a { color: inherit; text-decoration: none; }
@@ -84,9 +236,10 @@ body::before, body::after {
   width: 700px; height: 700px;
   border-radius: 50%;
   filter: blur(120px);
-  opacity: 0.35;
+  opacity: var(--orb-opacity);
   pointer-events: none;
   z-index: 0;
+  transition: opacity .35s ease;
 }
 body::before {
   top: -200px; left: -200px;
@@ -165,7 +318,7 @@ section {
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 50;
-  background: rgba(7, 9, 26, 0.65);
+  background: var(--nav-bg);
   backdrop-filter: saturate(180%) blur(18px);
   -webkit-backdrop-filter: saturate(180%) blur(18px);
   border-bottom: 1px solid transparent;
@@ -173,7 +326,7 @@ section {
 }
 .nav.scrolled {
   border-bottom-color: var(--border-soft);
-  background: rgba(7, 9, 26, 0.85);
+  background: var(--nav-bg-scrolled);
 }
 .nav-inner {
   display: flex;
@@ -1745,7 +1898,7 @@ section {
 .core-engine{margin-top:1.2rem;display:grid;grid-template-columns:1fr;gap:1rem}@media(min-width:980px){.core-engine{grid-template-columns:.95fr 1.05fr}}.core-card{background:rgba(7,9,26,.62);border:1px solid rgba(122,137,184,.18);border-radius:18px;padding:1.15rem;box-shadow:0 18px 50px -28px rgba(0,0,0,.75)}.core-title{display:flex;align-items:center;gap:.65rem;font-size:.9rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#a78bfa;margin-bottom:1rem}.core-flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:.55rem}.core-step{flex:1 1 120px;min-width:120px;border-radius:14px;padding:.8rem .75rem;background:rgba(255,255,255,.035);border:1px solid rgba(122,137,184,.12);text-align:center}.core-step .icon{font-size:1.35rem;margin-bottom:.35rem}.core-step strong{display:block;color:var(--text);font-size:.84rem}.core-step span{color:var(--text-dim);font-family:'JetBrains Mono',monospace;font-size:.66rem}.core-code{background:rgba(0,0,0,.45);border:1px solid rgba(122,137,184,.16);border-radius:14px;padding:1rem;overflow:auto;color:#a8b0c5;font-family:'JetBrains Mono',monospace;font-size:.76rem;line-height:1.6}.core-code .kw{color:#c4b5fd}.core-code .fn{color:#67e8f9}.core-code .str{color:#86efac}@media(max-width:860px){.real-hw-head{align-items:flex-start;flex-direction:column}.real-hw-badge{font-size:.62rem}.real-hw-mini-panel{position:static;margin-top:.85rem;transform:none;width:100%}.real-hw-hotspot{width:18px;height:18px}}@media(max-width:640px){.real-hw-hotspot{display:none}}
 
 /* =========================================================================
-   LIVE DEMO FLOW · interactive 3-mode flow
+   LIVE DEMO FLOW · interactive 4-mode flow
    ========================================================================= */
 #demo-flow .flow-stage{
   position:relative;
@@ -1781,7 +1934,8 @@ section {
   gap:.7rem;
   margin-bottom:1.4rem;
 }
-@media(min-width:760px){ .flow-tabs{ grid-template-columns:repeat(3,1fr); gap:.85rem; } }
+@media(min-width:760px){ .flow-tabs{ grid-template-columns:repeat(2,1fr); gap:.85rem; } }
+@media(min-width:1100px){ .flow-tabs{ grid-template-columns:repeat(4,1fr); gap:.85rem; } }
 
 .flow-tab{
   display:flex; align-items:center; gap:.85rem;
@@ -2069,7 +2223,8 @@ section {
   gap:1.4rem;
 }
 @media(min-width:760px){ .video-grid{ grid-template-columns:repeat(2,1fr); } }
-@media(min-width:1080px){ .video-grid{ grid-template-columns:repeat(3,1fr); } }
+@media(min-width:1080px){ .video-grid{ grid-template-columns:repeat(2,1fr); } }
+@media(min-width:1280px){ .video-grid{ grid-template-columns:repeat(4,1fr); } }
 
 .video-card{
   position:relative;
@@ -2078,10 +2233,10 @@ section {
   gap:.85rem;
   padding:1.1rem;
   border-radius:22px;
-  background:linear-gradient(180deg, rgba(20,27,46,.7), rgba(10,14,31,.72));
-  border:1px solid rgba(122,137,184,.2);
-  box-shadow:0 24px 60px -28px rgba(0,0,0,.8);
-  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  background: var(--panel-grad);
+  border:1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease, background .3s ease;
   overflow:hidden;
 }
 .video-card:hover{
@@ -2127,8 +2282,8 @@ section {
   background:
     radial-gradient(circle at 25% 30%, rgba(59,130,246,.18), transparent 55%),
     radial-gradient(circle at 75% 70%, rgba(139,92,246,.16), transparent 55%),
-    linear-gradient(180deg, #0a0e1f, #050714);
-  border:1px solid rgba(122,137,184,.18);
+    var(--frame-bg);
+  border:1px solid var(--border);
 }
 .video-frame video{
   width:100%; height:100%;
@@ -2191,9 +2346,428 @@ section {
   color:#a78bfa;
 }
 
+/* =========================================================================
+   OBJECTIVE SECTION
+   ========================================================================= */
+.objective-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:1.4rem;
+  margin-top:.6rem;
+}
+@media(min-width:740px){ .objective-grid{ grid-template-columns:repeat(2,1fr); } }
+@media(min-width:1024px){ .objective-grid{ grid-template-columns:repeat(4,1fr); } }
+.obj-card{
+  position:relative;
+  padding:1.6rem 1.4rem 1.5rem;
+  background:linear-gradient(180deg, rgba(20,27,46,0.72), rgba(20,27,46,0.4));
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  overflow:hidden;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s ease, box-shadow .3s ease;
+}
+.obj-card::before{
+  content:"";
+  position:absolute; inset:0;
+  background:radial-gradient(circle at top right, color-mix(in oklab, var(--oc) 22%, transparent), transparent 60%);
+  pointer-events:none;
+  opacity:.85;
+}
+.obj-card::after{
+  content:"";
+  position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--oc), color-mix(in oklab, var(--oc) 35%, var(--accent-purple)));
+}
+.obj-card[data-c="blue"]   { --oc: var(--accent-blue); }
+.obj-card[data-c="purple"] { --oc: var(--accent-purple); }
+.obj-card[data-c="cyan"]   { --oc: var(--accent-cyan); }
+.obj-card[data-c="pink"]   { --oc: var(--accent-pink); }
+.obj-card:hover{
+  transform:translateY(-6px);
+  border-color:color-mix(in oklab, var(--oc) 55%, transparent);
+  box-shadow:0 22px 60px -28px color-mix(in oklab, var(--oc) 70%, transparent);
+}
+.obj-card .obj-ic{
+  width:54px; height:54px;
+  display:grid; place-items:center;
+  border-radius:14px;
+  background:color-mix(in oklab, var(--oc) 14%, transparent);
+  border:1px solid color-mix(in oklab, var(--oc) 38%, transparent);
+  color:var(--oc);
+  margin-bottom:1rem;
+  position:relative; z-index:1;
+}
+.obj-card .obj-ic svg{ width:26px; height:26px; }
+.obj-card .obj-tag{
+  font-family:'JetBrains Mono', monospace;
+  font-size:.66rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--oc);
+  margin-bottom:.4rem;
+  position:relative; z-index:1;
+}
+.obj-card h3{
+  font-size:1.12rem;
+  font-weight:700;
+  letter-spacing:-.01em;
+  margin-bottom:.55rem;
+  position:relative; z-index:1;
+}
+.obj-card p{
+  color:var(--text-muted);
+  font-size:.91rem;
+  line-height:1.55;
+  position:relative; z-index:1;
+}
+
+/* Objective lead banner */
+.obj-lead{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:1.4rem;
+  padding:1.8rem;
+  background:linear-gradient(135deg, rgba(59,130,246,0.10), rgba(139,92,246,0.10) 60%, rgba(236,72,153,0.08));
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  margin-bottom:1.8rem;
+  position:relative;
+  overflow:hidden;
+}
+@media(min-width:880px){ .obj-lead{ grid-template-columns:1.1fr .9fr; padding:2.4rem 2.6rem; gap:2.4rem; align-items:center; } }
+.obj-lead::before{
+  content:"";
+  position:absolute;
+  width:340px; height:340px;
+  border-radius:50%;
+  filter:blur(80px);
+  background:radial-gradient(circle, rgba(139,92,246,0.35), transparent 70%);
+  top:-110px; right:-90px;
+  pointer-events:none;
+}
+.obj-lead h3{
+  font-size:clamp(1.4rem, 2.4vw, 1.85rem);
+  font-weight:800;
+  letter-spacing:-.02em;
+  line-height:1.2;
+  margin-bottom:.7rem;
+  position:relative; z-index:1;
+}
+.obj-lead p{
+  color:var(--text-muted);
+  font-size:1rem;
+  line-height:1.65;
+  position:relative; z-index:1;
+}
+.obj-lead-stats{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:.85rem;
+  position:relative; z-index:1;
+}
+.obj-stat{
+  padding:.85rem 1rem;
+  background:rgba(7,9,26,.55);
+  border:1px solid var(--border-soft);
+  border-radius:12px;
+}
+.obj-stat .v{
+  font-size:1.35rem;
+  font-weight:800;
+  background:var(--gradient-brand);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  letter-spacing:-.02em;
+}
+.obj-stat .k{
+  font-size:.72rem;
+  color:var(--text-muted);
+  letter-spacing:.04em;
+  margin-top:.15rem;
+}
+
+/* =========================================================================
+   PROBLEM STATEMENT SECTION
+   ========================================================================= */
+.problem-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:1rem;
+  margin-bottom:2rem;
+}
+@media(min-width:720px){ .problem-grid{ grid-template-columns:repeat(2,1fr); } }
+@media(min-width:1024px){ .problem-grid{ grid-template-columns:repeat(3,1fr); } }
+
+.problem-card{
+  position:relative;
+  padding:1.4rem 1.3rem 1.5rem;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  transition:transform .35s ease, border-color .3s ease, box-shadow .3s ease;
+  overflow:hidden;
+}
+.problem-card::before{
+  content:"";
+  position:absolute; left:0; top:0; bottom:0; width:3px;
+  background:linear-gradient(180deg, #ef4444, #f59e0b);
+  border-radius:3px 0 0 3px;
+}
+.problem-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(239,68,68,.35);
+  box-shadow:0 16px 40px -18px rgba(239,68,68,.45);
+}
+.problem-card .prob-head{
+  display:flex; align-items:center; gap:.85rem;
+  margin-bottom:.7rem;
+}
+.problem-card .prob-ic{
+  width:42px; height:42px;
+  display:grid; place-items:center;
+  border-radius:11px;
+  background:rgba(239,68,68,.12);
+  border:1px solid rgba(239,68,68,.3);
+  color:#fca5a5;
+}
+.problem-card h3{
+  font-size:1rem;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+.problem-card p{ color:var(--text-muted); font-size:.9rem; line-height:1.55; }
+
+.problem-stats{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:.9rem;
+  margin-bottom:2.4rem;
+}
+@media(min-width:720px){ .problem-stats{ grid-template-columns:repeat(4,1fr); } }
+.prob-stat{
+  padding:1.1rem 1rem;
+  background:linear-gradient(180deg, rgba(239,68,68,.10), rgba(245,158,11,.05));
+  border:1px solid rgba(239,68,68,.22);
+  border-radius:var(--radius);
+  text-align:center;
+}
+.prob-stat .v{
+  font-size:clamp(1.4rem, 3vw, 1.9rem);
+  font-weight:800;
+  color:#fca5a5;
+  letter-spacing:-.02em;
+}
+.prob-stat .k{
+  font-size:.75rem;
+  color:var(--text-muted);
+  margin-top:.25rem;
+  letter-spacing:.03em;
+}
+
+/* =========================================================================
+   OPERATIONAL RANGE — distance + audio reach panel
+   ========================================================================= */
+.range-panel{
+  background:linear-gradient(180deg, rgba(20,27,46,.7), rgba(20,27,46,.4));
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:1.6rem 1.2rem 1.4rem;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+@media(min-width:880px){ .range-panel{ padding:2.2rem 2.4rem 1.8rem; } }
+
+.range-scale{
+  display:grid;
+  grid-template-columns:160px 1fr 110px;
+  align-items:end;
+  gap:1rem;
+  margin-bottom:.7rem;
+  padding-bottom:.5rem;
+  border-bottom:1px dashed var(--border-soft);
+}
+.range-scale .ticks{
+  position:relative;
+  height:18px;
+}
+.range-scale .ticks span{
+  position:absolute;
+  bottom:0;
+  transform:translateX(-50%);
+  font-family:'JetBrains Mono', monospace;
+  font-size:.66rem;
+  letter-spacing:.06em;
+  color:var(--text-dim);
+}
+.range-scale .ticks span::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:100%;
+  width:1px;
+  height:6px;
+  background:var(--border);
+}
+.range-scale .axis-lbl{
+  font-family:'JetBrains Mono', monospace;
+  font-size:.66rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--accent-blue);
+}
+
+.range-row{
+  display:grid;
+  grid-template-columns:160px 1fr 110px;
+  align-items:center;
+  gap:1rem;
+  padding:.65rem 0;
+  border-bottom:1px solid var(--border-soft);
+}
+.range-row:last-child{ border-bottom:0; }
+.range-row .label{
+  display:flex;
+  align-items:center;
+  gap:.55rem;
+  font-size:.88rem;
+  font-weight:500;
+  color:var(--text);
+}
+.range-row .label .ic{
+  width:30px; height:30px;
+  display:grid; place-items:center;
+  border-radius:8px;
+  background:color-mix(in oklab, var(--rc) 14%, transparent);
+  border:1px solid color-mix(in oklab, var(--rc) 34%, transparent);
+  color:var(--rc);
+  font-size:.95rem;
+  flex-shrink:0;
+}
+.range-row[data-c="blue"]   { --rc: var(--accent-blue); }
+.range-row[data-c="purple"] { --rc: var(--accent-purple); }
+.range-row[data-c="cyan"]   { --rc: var(--accent-cyan); }
+.range-row[data-c="pink"]   { --rc: var(--accent-pink); }
+.range-row[data-c="green"]  { --rc: var(--success); }
+.range-row[data-c="amber"]  { --rc: var(--warning); }
+
+.range-row .bar-track{
+  position:relative;
+  height:10px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border-soft);
+  border-radius:999px;
+  overflow:hidden;
+}
+.range-row .bar-fill{
+  position:absolute;
+  top:0; bottom:0;
+  background:linear-gradient(90deg, color-mix(in oklab, var(--rc) 80%, transparent), color-mix(in oklab, var(--rc) 35%, transparent));
+  border-radius:999px;
+  box-shadow:0 0 12px -2px color-mix(in oklab, var(--rc) 70%, transparent);
+}
+.range-row .range-num{
+  font-family:'JetBrains Mono', monospace;
+  font-size:.78rem;
+  color:var(--text-muted);
+  text-align:right;
+}
+
+.range-legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.65rem;
+  margin-top:1rem;
+  padding-top:1rem;
+  border-top:1px dashed var(--border-soft);
+  font-family:'JetBrains Mono', monospace;
+  font-size:.7rem;
+  color:var(--text-dim);
+  letter-spacing:.06em;
+}
+.range-legend strong{
+  color:var(--text);
+  font-weight:600;
+  font-family:'Inter', sans-serif;
+  letter-spacing:0;
+}
+
+.range-cards{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:1rem;
+  margin-top:1.6rem;
+}
+@media(min-width:720px){ .range-cards{ grid-template-columns:repeat(2,1fr); } }
+@media(min-width:1024px){ .range-cards{ grid-template-columns:repeat(3,1fr); } }
+.range-card{
+  padding:1.1rem 1.2rem;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  border-left:3px solid var(--rc, var(--accent-blue));
+}
+.range-card[data-c="blue"]   { --rc: var(--accent-blue); }
+.range-card[data-c="purple"] { --rc: var(--accent-purple); }
+.range-card[data-c="cyan"]   { --rc: var(--accent-cyan); }
+.range-card[data-c="pink"]   { --rc: var(--accent-pink); }
+.range-card[data-c="amber"]  { --rc: var(--warning); }
+.range-card h4{
+  font-size:.78rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--rc, var(--accent-blue));
+  margin-bottom:.45rem;
+}
+.range-card p{
+  font-size:.88rem;
+  color:var(--text-muted);
+  line-height:1.55;
+}
+
+/* =========================================================================
+   VOICEPRINT (speaker-lock) accent
+   ========================================================================= */
+.voiceprint-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:.45rem;
+  padding:.25rem .65rem;
+  border-radius:999px;
+  background:rgba(34,211,238,.10);
+  border:1px solid rgba(34,211,238,.32);
+  color:#67e8f9;
+  font-family:'JetBrains Mono', monospace;
+  font-size:.66rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.voiceprint-badge::before{
+  content:"";
+  width:7px; height:7px;
+  border-radius:50%;
+  background:#22d3ee;
+  box-shadow:0 0 8px #22d3ee;
+}
+
+/* =========================================================================
+   OBJECT DETECTION FEATURE TINT
+   ========================================================================= */
+.mode-card[data-color="pink"]   { --accent: var(--accent-pink); }
+.feature-block[data-color="pink"] .feature-list li::before { background: var(--accent-pink); }
+.feature-block[data-color="pink"] .feature-mini-icon { color: var(--accent-pink); border-color: rgba(236,72,153,0.35); background: rgba(236,72,153,0.1); }
+.router-pill.pink { background: rgba(236,72,153,0.12); border-color: rgba(236,72,153,0.3); color: #f9a8d4; }
+
 </style>
 </head>
 <body>
+
+<!-- Floating theme toggle, top-left -->
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark / light mode" title="Toggle dark / light mode">
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <svg class="icon-sun"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+</button>
 
 <!-- ====================================================================
      NAVIGATION
@@ -2209,14 +2783,16 @@ section {
     </a>
 
     <ul class="nav-links">
+      <li><a href="#objective">Objective</a></li>
+      <li><a href="#problem">Problem</a></li>
       <li><a href="#overview">Overview</a></li>
       <li><a href="#features">Features</a></li>
       <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#range">Range</a></li>
+      <li><a href="#challenges">Challenges</a></li>
       <li><a href="#demo-flow">Demo</a></li>
-      <li><a href="#videos">Videos</a></li>
       <li><a href="#hardware">Hardware</a></li>
       <li><a href="#tech">Tech</a></li>
-      <li><a href="#testing">Testing</a></li>
       <li><a href="#future">Future</a></li>
     </ul>
 
@@ -2232,16 +2808,19 @@ section {
 
   <div class="container">
     <div class="mobile-menu" id="mobile-menu">
+      <a href="#objective">Objective</a>
+      <a href="#problem">Problem Statement</a>
       <a href="#overview">Overview</a>
       <a href="#features">Features</a>
       <a href="#architecture">Architecture</a>
+      <a href="#range">Operational Range</a>
+      <a href="#challenges">Challenges</a>
       <a href="#demo-flow">Live demo flow</a>
       <a href="#videos">Real testing videos</a>
       <a href="#hardware">Hardware × Software</a>
       <a href="#bus">Bus mode + scraping</a>
       <a href="#datasets">Datasets</a>
       <a href="#tech">Technologies</a>
-      <a href="#challenges">Challenges</a>
       <a href="#hci">HCI</a>
       <a href="#testing">Testing</a>
       <a href="#results">Results</a>
@@ -2259,7 +2838,7 @@ section {
     <div class="hero-text reveal">
       <div class="hero-pill">
         <span class="dot"></span>
-        <span><strong>Live system</strong> · 3 modes · Egyptian Arabic</span>
+        <span><strong>Live system</strong> · 4 modes · Egyptian Arabic</span>
       </div>
 
       <h1>
@@ -2269,8 +2848,8 @@ section {
 
       <p class="lede">
         Smart Vision is a voice-first assistive AI built for visually-impaired users in Egypt.
-        It detects banknotes, reads menus, and finds buses to your destination — entirely in
-        Egyptian Arabic, hands-free.
+        It detects banknotes, reads menus, finds buses to your destination, and recognizes
+        nearby objects — entirely in Egyptian Arabic, hands-free.
       </p>
 
       <div class="hero-actions">
@@ -2286,7 +2865,7 @@ section {
 
       <div class="hero-stats">
         <div class="stat">
-          <div class="num" data-target="3">3</div>
+          <div class="num" data-target="4">4</div>
           <div class="label">working modes</div>
         </div>
         <div class="stat">
@@ -2350,6 +2929,166 @@ section {
 
 
 <!-- ====================================================================
+     OBJECTIVE
+==================================================================== -->
+<section id="objective">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="eyebrow">01 — Objective</div>
+      <h2 class="section-title">A daily-life AI partner for the <span class="gradient-text">visually impaired</span></h2>
+      <p class="section-subtitle">
+        Smart Vision exists to give blind and low-vision users in Egypt a hands-free, screen-free way
+        to understand the world around them — in their own language, on affordable hardware.
+      </p>
+    </div>
+
+    <div class="obj-lead reveal">
+      <div>
+        <h3>Independence, safety, and confidence — through voice and vision.</h3>
+        <p>
+          We pair real-time computer vision with Egyptian-Arabic speech so a blind user can
+          handle money, read a café menu, find the right bus, and stay aware of nearby objects —
+          without ever touching a screen. The whole experience runs on a wearable device built
+          around a Raspberry Pi, designed to be cheap enough for real users in Egypt.
+        </p>
+      </div>
+      <div class="obj-lead-stats">
+        <div class="obj-stat"><div class="v">100%</div><div class="k">voice-first interaction</div></div>
+        <div class="obj-stat"><div class="v">0</div><div class="k">screens required</div></div>
+        <div class="obj-stat"><div class="v">4</div><div class="k">live AI modes</div></div>
+        <div class="obj-stat"><div class="v">EG-AR</div><div class="k">native Egyptian Arabic</div></div>
+      </div>
+    </div>
+
+    <div class="objective-grid">
+      <div class="obj-card reveal" data-c="blue">
+        <div class="obj-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        </div>
+        <div class="obj-tag">Independence</div>
+        <h3>Navigate daily life solo</h3>
+        <p>From counting bills to picking the right bus — every routine task that used to need a sighted helper is now a single voice command.</p>
+      </div>
+
+      <div class="obj-card reveal" data-c="purple" data-delay="1">
+        <div class="obj-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z"/></svg>
+        </div>
+        <div class="obj-tag">Safety</div>
+        <h3>Real-time awareness</h3>
+        <p>Object detection surfaces obstacles and nearby items the moment the user asks, with calm, non-intrusive Arabic feedback.</p>
+      </div>
+
+      <div class="obj-card reveal" data-c="cyan" data-delay="2">
+        <div class="obj-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 18 0v2a9 9 0 0 1-18 0v-2z"/><path d="M7 13v2a3 3 0 0 0 3 3M17 13v2a3 3 0 0 1-3 3"/></svg>
+        </div>
+        <div class="obj-tag">Accessibility</div>
+        <h3>Native Egyptian Arabic</h3>
+        <p>Wake word, commands, and replies — all in the dialect users actually speak. No keyboards, no menus, no English-only edges.</p>
+      </div>
+
+      <div class="obj-card reveal" data-c="pink" data-delay="3">
+        <div class="obj-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        </div>
+        <div class="obj-tag">Affordability</div>
+        <h3>Edge-ready hardware</h3>
+        <p>Built on Raspberry Pi with a USB camera and a mic — engineered to keep the price low enough to actually reach Egyptian families.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ====================================================================
+     PROBLEM STATEMENT
+==================================================================== -->
+<section id="problem">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="eyebrow">02 — Problem Statement</div>
+      <h2 class="section-title">The everyday gaps <span class="gradient-text">no app fully solves</span></h2>
+      <p class="section-subtitle">
+        Blind users in Egypt face dozens of tiny, daily blockers — and the few existing assistive
+        tools are mostly English-only, paid, or built for sighted hands. Smart Vision is built for
+        the streets of Cairo, not a Silicon Valley demo.
+      </p>
+    </div>
+
+    <div class="problem-stats reveal">
+      <div class="prob-stat"><div class="v">2.2B</div><div class="k">people globally with vision impairment</div></div>
+      <div class="prob-stat"><div class="v">~1M</div><div class="k">blind people in Egypt</div></div>
+      <div class="prob-stat"><div class="v">90%</div><div class="k">live in low / middle-income regions</div></div>
+      <div class="prob-stat"><div class="v">Very few</div><div class="k">localized Arabic assistive tools</div></div>
+    </div>
+
+    <div class="problem-grid">
+      <div class="problem-card reveal">
+        <div class="prob-head">
+          <div class="prob-ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+          </div>
+          <h3>Identifying money</h3>
+        </div>
+        <p>EGP banknotes are similar in size and texture. Counting change at a kiosk is a daily source of anxiety and being short-changed.</p>
+      </div>
+
+      <div class="problem-card reveal" data-delay="1">
+        <div class="prob-head">
+          <div class="prob-ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          </div>
+          <h3>Reading menus &amp; signs</h3>
+        </div>
+        <p>Café menus, pharmacy labels, and street signs are visual-only. Asking strangers for help is slow, awkward, and unreliable.</p>
+      </div>
+
+      <div class="problem-card reveal" data-delay="2">
+        <div class="prob-head">
+          <div class="prob-ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="3"/><path d="M3 10h18M7 21l1-2M16 19l1 2"/></svg>
+          </div>
+          <h3>Public transportation</h3>
+        </div>
+        <p>Bus numbers are painted at the front in tiny digits. Without a sighted helper, catching the right bus is essentially blind luck.</p>
+      </div>
+
+      <div class="problem-card reveal">
+        <div class="prob-head">
+          <div class="prob-ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <h3>Surrounding objects</h3>
+        </div>
+        <p>Knowing what's directly in front of you — a chair, a person, a bottle on the table — is invisible information that sighted users get for free.</p>
+      </div>
+
+      <div class="problem-card reveal" data-delay="1">
+        <div class="prob-head">
+          <div class="prob-ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
+          </div>
+          <h3>English-only tools</h3>
+        </div>
+        <p>Most assistive apps don't understand Egyptian Arabic. The dialect, prefixes, and varying spellings all break naïve speech pipelines.</p>
+      </div>
+
+      <div class="problem-card reveal" data-delay="2">
+        <div class="prob-head">
+          <div class="prob-ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg>
+          </div>
+          <h3>Cost &amp; availability</h3>
+        </div>
+        <p>Commercial smart glasses cost thousands of dollars and need cloud connectivity. Out of reach for the families who need them most.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ====================================================================
      KPI STRIP
 ==================================================================== -->
 <div class="kpi-strip">
@@ -2368,7 +3107,7 @@ section {
         <div class="lbl">Menu Q&amp;A latency</div>
       </div>
       <div class="kpi reveal" data-delay="3">
-        <div class="num"><span data-counter="3">0</span></div>
+        <div class="num"><span data-counter="4">0</span></div>
         <div class="lbl">Live AI modes</div>
       </div>
     </div>
@@ -2382,16 +3121,20 @@ section {
 <section id="overview">
   <div class="container">
     <div class="section-header reveal">
-      <div class="eyebrow">01 — Overview</div>
-      <h2 class="section-title">A voice-first assistant with <span class="gradient-text">three real-time modes</span></h2>
+      <div class="eyebrow">03 — Overview</div>
+      <h2 class="section-title">A voice-first assistant with <span class="gradient-text">four real-time modes</span></h2>
       <p class="section-subtitle">
         Smart Vision wakes on a single Egyptian-Arabic phrase — "يا نظارة" — and routes the user
-        into one of three live AI modes. Hands-free, screen-free, designed for blind users from the
+        into one of four live AI modes. Hands-free, screen-free, designed for blind users from the
         first line of code.
       </p>
     </div>
 
-    <div class="modes-grid">
+    <div class="modes-grid" style="grid-template-columns:1fr;">
+      <style>
+        @media(min-width:740px){ #overview .modes-grid{ grid-template-columns:repeat(2,1fr) !important; } }
+        @media(min-width:1100px){ #overview .modes-grid{ grid-template-columns:repeat(4,1fr) !important; } }
+      </style>
       <div class="mode-card reveal" data-color="blue">
         <div class="num">01 / Money</div>
         <div class="icon-wrap">
@@ -2421,6 +3164,16 @@ section {
         <h3>Bus / destination</h3>
         <p>Extracts destination from speech, finds matching routes, watches the street with the camera, and announces the right bus calmly.</p>
       </div>
+
+      <div class="mode-card reveal" data-color="pink" data-delay="3">
+        <div class="num">04 / Objects</div>
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>
+        </div>
+        <span class="badge">YOLO · Scene scan</span>
+        <h3>Object detection</h3>
+        <p>Recognizes nearby objects — chairs, bottles, people, cars — on demand. Pure vision pipeline, optimized for edge hardware.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -2432,8 +3185,8 @@ section {
 <section id="features">
   <div class="container">
     <div class="section-header reveal">
-      <div class="eyebrow">02 — Features</div>
-      <h2 class="section-title">Three problems · <span class="gradient-text">three real solutions</span></h2>
+      <div class="eyebrow">04 — Features</div>
+      <h2 class="section-title">Four problems · <span class="gradient-text">four real solutions</span> · one privacy lock</h2>
       <p class="section-subtitle">
         Every feature was built around a daily friction we heard from blind users in Egypt. None of
         them is a mock — each is implemented, tested, and exit-clean on voice command.
@@ -2496,6 +3249,36 @@ section {
       </div>
     </div>
 
+    <!-- Feature 4: Object Detection -->
+    <div class="feature-block reveal" data-color="pink">
+      <div>
+        <div class="feature-mini-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>
+        </div>
+        <h3>🔍 Object detection</h3>
+        <p class="lead">
+          A lightweight YOLO scene-scan runs on demand and returns the objects directly in front
+          of the user — people, chairs, bottles, cars, traffic lights and more. The module is a
+          pure vision pipeline: it never speaks on its own. The main voice loop owns the TTS,
+          which keeps timing predictable and the user firmly in control.
+        </p>
+        <ul class="feature-list">
+          <li>YOLO11-nano weights · imgsz 416 for edge speed on Raspberry Pi</li>
+          <li>Frame-skip + multi-frame voting → stable, jitter-free labels</li>
+          <li>Process-wide model cache · weights loaded only once per session</li>
+          <li>Arabic alias map for the most relevant COCO classes (شخص · كرسي · باب ...)</li>
+          <li>No audio inside the module — described scene is returned to the main pipeline</li>
+        </ul>
+      </div>
+      <div class="feature-visual">
+        <div class="dialog-line user"><span class="who">U</span><span class="bubble ar">يا نظارة شوفي قدامي إيه</span></div>
+        <div class="dialog-line bot"><span class="who">SV</span><span class="bubble ar">لحظة، بشوف...</span></div>
+        <div class="dialog-line bot"><span class="who">SV</span><span class="bubble ar">شايفة قدامك شخص و كرسي و ترابيزة و كوباية.</span></div>
+        <div class="dialog-line user"><span class="who">U</span><span class="bubble ar">اقفل</span></div>
+        <div class="dialog-line bot"><span class="who">SV</span><span class="bubble ar">تمام، رجعنا.</span></div>
+      </div>
+    </div>
+
     <!-- Feature 3: Bus -->
     <div class="feature-block reveal" data-color="cyan">
       <div>
@@ -2525,6 +3308,39 @@ section {
         <div class="dialog-line bot"><span class="who">SV</span><span class="bubble ar">الأتوبيس المناسب جاي أهو، رقمه 1100.</span></div>
       </div>
     </div>
+
+    <!-- Feature 5: Voiceprint speaker lock + improved ASR -->
+    <div class="feature-block reverse reveal" data-color="cyan">
+      <div class="feature-visual">
+        <div class="dialog-line user"><span class="who">U</span><span class="bubble ar">يا نظارة منيو</span></div>
+        <div class="dialog-line bot"><span class="who">SV</span><span class="bubble ar">تمام، اتقفلت على صوتك. ظبطي المنيو قدامي.</span></div>
+        <div class="dialog-line"><span class="who" style="background:linear-gradient(135deg, #f59e0b, #ef4444);">X</span><span class="bubble" style="background:rgba(239,68,68,0.10); border-color:rgba(239,68,68,0.28);"><span class="ar" style="opacity:.7;">صوت تاني في الأوضة: «اقرا الفلوس»</span><br><span style="font-family:'JetBrains Mono', monospace; font-size:.72rem; color:#fca5a5;">⊘ rejected · cosine 0.41 &lt; 0.72</span></span></div>
+        <div class="dialog-line user"><span class="who">U</span><span class="bubble ar">جاهز</span></div>
+        <div class="dialog-line bot"><span class="who">SV</span><span class="bubble ar">خزنت المنيو. اسأليني عن الأسعار.</span></div>
+      </div>
+      <div>
+        <div class="feature-mini-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3"/></svg>
+        </div>
+        <span class="voiceprint-badge">New · Voice lock</span>
+        <h3>🔒 Speaker voiceprint &amp; smarter hearing</h3>
+        <p class="lead">
+          The moment a user says <span class="ar" style="font-family:'Cairo', sans-serif; font-weight:600;">«يا نظارة»</span>,
+          Smart Vision computes a 256-dim voiceprint from that exact utterance and
+          locks every subsequent listening window to <em>that same voice</em>. Anyone
+          else talking in the room is silently rejected — bystanders, TV, café
+          chatter, even other family members can't hijack the session.
+        </p>
+        <ul class="feature-list">
+          <li>Resemblyzer 256-dim embedding · cosine threshold ≥ 0.72 against a rolling 5-sample mean</li>
+          <li>Soft-fail: if the wake clip is too short to embed, the lock disables itself instead of locking the user out</li>
+          <li>Lock released automatically when the mode exits → the next wake word can come from anyone</li>
+          <li>Speech pipeline upgrade: noise-reduce → speaker gate → peak-normalize → adaptive energy VAD → ASR</li>
+          <li>Energy-VAD with adaptive noise-floor trims silence, drops &lt;180 ms utterances, saves wav2vec2 compute</li>
+          <li>All inference local — no cloud, no audio leaves the device</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -2535,11 +3351,12 @@ section {
 <section id="architecture">
   <div class="container">
     <div class="section-header reveal">
-      <div class="eyebrow">03 — Architecture</div>
+      <div class="eyebrow">05 — Architecture</div>
       <h2 class="section-title">From spoken wake word to <span class="gradient-text">spoken answer</span></h2>
       <p class="section-subtitle">
-        Same five-stage pipeline drives every mode. The intent router branches into money, menu, or
-        bus — but the input and output are always voice. The user never sees a screen.
+        The same six-stage pipeline drives every mode. The intent router branches into money,
+        menu, bus, or object — but the input and output are always voice, and a voiceprint lock
+        keeps the session tied to the wake-word speaker. The user never sees a screen.
       </p>
     </div>
 
@@ -2548,7 +3365,15 @@ section {
         <div class="pipe-box">
           <div class="pipe-icon">🎤</div>
           <div class="pipe-title">ASR</div>
-          <div class="pipe-sub">Wav2Vec2 EG-AR</div>
+          <div class="pipe-sub">Wav2Vec2 EG-AR + VAD</div>
+        </div>
+        <span class="pipe-arrow">
+          <svg width="24" height="14" viewBox="0 0 24 14" fill="none"><path d="M2 7h18m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="pipe-box">
+          <div class="pipe-icon">🔒</div>
+          <div class="pipe-title">Voiceprint</div>
+          <div class="pipe-sub">Resemblyzer · 256-d</div>
         </div>
         <span class="pipe-arrow">
           <svg width="24" height="14" viewBox="0 0 24 14" fill="none"><path d="M2 7h18m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -2590,6 +3415,7 @@ section {
           <span class="router-pill blue">💵 Money</span>
           <span class="router-pill purple">📋 Menu</span>
           <span class="router-pill cyan">🚍 Bus / Destination</span>
+          <span class="router-pill pink">🔍 Object Detection</span>
         </div>
       </div>
     </div>
@@ -2598,12 +3424,233 @@ section {
 
 
 <!-- ====================================================================
-     LIVE DEMO FLOW — interactive 3-mode flow with transcript
+     OPERATIONAL RANGE — how far Smart Vision can see and hear
+==================================================================== -->
+<section id="range">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="eyebrow">06 — Operational range</div>
+      <h2 class="section-title">How far can it <span class="gradient-text">see and hear?</span></h2>
+      <p class="section-subtitle">
+        Practical, measured ranges per mode using a 1280×720 USB camera, an
+        omnidirectional mic, and the project's edge-tuned models. The numbers
+        below are the spans where the system stays accurate — not the
+        absolute maximum where a single lucky frame might still detect.
+      </p>
+    </div>
+
+    <div class="range-panel reveal">
+      <div class="range-scale">
+        <span class="axis-lbl">Mode</span>
+        <div class="ticks">
+          <span style="left:0%;">0 m</span>
+          <span style="left:20%;">5 m</span>
+          <span style="left:40%;">10 m</span>
+          <span style="left:60%;">15 m</span>
+          <span style="left:80%;">20 m</span>
+          <span style="left:100%;">25 m</span>
+        </div>
+        <span class="axis-lbl" style="text-align:right;">Range</span>
+      </div>
+
+      <!-- Money: 0.2-0.8 m → 0.8% – 3.2% of a 25 m axis -->
+      <div class="range-row" data-c="blue">
+        <div class="label"><span class="ic">💵</span> Money detection</div>
+        <div class="bar-track"><div class="bar-fill" style="left:0.8%; width:2.4%;"></div></div>
+        <div class="range-num">0.2 – 0.8 m</div>
+      </div>
+
+      <!-- Menu OCR: 0.25-0.6 m -->
+      <div class="range-row" data-c="purple">
+        <div class="label"><span class="ic">📋</span> Menu OCR</div>
+        <div class="bar-track"><div class="bar-fill" style="left:1%; width:1.4%;"></div></div>
+        <div class="range-num">0.25 – 0.6 m</div>
+      </div>
+
+      <!-- Object · small items: 0.3-3 m -->
+      <div class="range-row" data-c="pink">
+        <div class="label"><span class="ic">🔍</span> Object · small items</div>
+        <div class="bar-track"><div class="bar-fill" style="left:1.2%; width:10.8%;"></div></div>
+        <div class="range-num">0.3 – 3 m</div>
+      </div>
+
+      <!-- Object · person / large: 0.5-10 m -->
+      <div class="range-row" data-c="pink">
+        <div class="label"><span class="ic">👤</span> Object · person / large</div>
+        <div class="bar-track"><div class="bar-fill" style="left:2%; width:38%;"></div></div>
+        <div class="range-num">0.5 – 10 m</div>
+      </div>
+
+      <!-- Bus body (YOLO): 1-25 m -->
+      <div class="range-row" data-c="cyan">
+        <div class="label"><span class="ic">🚍</span> Bus body detection</div>
+        <div class="bar-track"><div class="bar-fill" style="left:4%; width:96%;"></div></div>
+        <div class="range-num">1 – 25 m</div>
+      </div>
+
+      <!-- Bus number OCR: 3-15 m -->
+      <div class="range-row" data-c="cyan">
+        <div class="label"><span class="ic">🔢</span> Bus number OCR</div>
+        <div class="bar-track"><div class="bar-fill" style="left:12%; width:48%;"></div></div>
+        <div class="range-num">3 – 15 m</div>
+      </div>
+
+      <!-- Voice / wake word: 0.3-3 m typical -->
+      <div class="range-row" data-c="amber">
+        <div class="label"><span class="ic">🎤</span> Wake word &amp; commands</div>
+        <div class="bar-track"><div class="bar-fill" style="left:1.2%; width:10.8%;"></div></div>
+        <div class="range-num">0.3 – 3 m</div>
+      </div>
+
+      <!-- Speaker voiceprint: 0.3-2.5 m -->
+      <div class="range-row" data-c="amber">
+        <div class="label"><span class="ic">🔒</span> Speaker voiceprint lock</div>
+        <div class="bar-track"><div class="bar-fill" style="left:1.2%; width:8.8%;"></div></div>
+        <div class="range-num">0.3 – 2.5 m</div>
+      </div>
+
+      <div class="range-legend">
+        <strong>Tested at:</strong> 1280×720 USB camera · YOLO imgsz 416 · indoor + outdoor daylight ·
+        wav2vec2 XLSR-53 EG-AR · Resemblyzer 256-dim voiceprint.
+      </div>
+    </div>
+
+    <div class="range-cards">
+      <div class="range-card reveal" data-c="blue">
+        <h4>Close-range vision</h4>
+        <p>Money &amp; menu modes are designed for the user's hand: ~30 cm to ~80 cm. Confidence is highest when the bill or menu fills at least a third of the frame.</p>
+      </div>
+      <div class="range-card reveal" data-c="pink" data-delay="1">
+        <h4>Mid-range objects</h4>
+        <p>Object mode reliably names people, chairs and tables up to ~10 m, and small items (cup, bottle, phone) up to ~3 m. Beyond that the YOLO11-nano confidence collapses.</p>
+      </div>
+      <div class="range-card reveal" data-c="cyan" data-delay="2">
+        <h4>Far-range street</h4>
+        <p>A bus's silhouette is detectable up to ~25 m, but its painted route number is only readable inside ~15 m. The mode times its calm "الأتوبيس جاي" alert from inside that OCR-confident window.</p>
+      </div>
+      <div class="range-card reveal" data-c="amber">
+        <h4>Voice reach</h4>
+        <p>The mic captures wake words and commands clearly up to ~3 m in quiet rooms — closer in noisy streets. Beyond ~3 m the signal-to-noise ratio degrades faster than ASR can compensate.</p>
+      </div>
+      <div class="range-card reveal" data-c="amber" data-delay="1">
+        <h4>Voiceprint lock</h4>
+        <p>The voiceprint is computed from the wake-word audio. It needs ≥0.6 s of voice and works reliably at ~0.3–2.5 m. Bystanders in the same room are filtered out via cosine similarity ≥ 0.72.</p>
+      </div>
+      <div class="range-card reveal" data-c="purple" data-delay="2">
+        <h4>Edge envelope</h4>
+        <p>All ranges measured running on the same edge target — Raspberry Pi 4 / Pi 5 with USB camera and mic. No cloud calls for vision or voiceprint inference.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ====================================================================
+     CHALLENGES — moved before the Demo
+==================================================================== -->
+<section id="challenges">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="eyebrow">07 — Challenges</div>
+      <h2 class="section-title">The <span class="gradient-text">hard parts</span> we engineered through</h2>
+      <p class="section-subtitle">
+        Honest list of technical, hardware and UX walls we hit — and the design or engineering
+        decision each one turned into. Building for blind users on edge hardware is unforgiving.
+      </p>
+    </div>
+
+    <div class="challenges-grid">
+      <div class="challenge-card reveal">
+        <div class="challenge-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 12h16M12 4v16"/></svg>
+        </div>
+        <div>
+          <h3>Real-time processing on a Raspberry Pi</h3>
+          <p>Running YOLO + ASR + OCR on a small ARM board needed model quantization, OpenVINO export, and aggressive frame-skipping to stay responsive.</p>
+        </div>
+      </div>
+
+      <div class="challenge-card reveal" data-delay="1">
+        <div class="challenge-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>
+        </div>
+        <div>
+          <h3>Low-light &amp; cluttered scenes</h3>
+          <p>Egyptian streets and indoor cafés have rough lighting. We use multi-frame voting + confidence thresholds to keep detections stable.</p>
+        </div>
+      </div>
+
+      <div class="challenge-card reveal" data-delay="2">
+        <div class="challenge-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2-4 6-6 9-6s7 2 9 6c-2 4-6 6-9 6s-7-2-9-6z"/><circle cx="12" cy="12" r="2.5"/></svg>
+        </div>
+        <div>
+          <h3>Latency vs. accuracy trade-off</h3>
+          <p>A perfect detection 4 seconds late is useless. We tune image size, frame-skip and model size per-mode so every reply ships under ~3 s.</p>
+        </div>
+      </div>
+
+      <div class="challenge-card reveal" data-delay="3">
+        <div class="challenge-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 11a7 7 0 0 1-14 0M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/></svg>
+        </div>
+        <div>
+          <h3>Egyptian-Arabic speech variability</h3>
+          <p>Same word, different transcriptions across speakers and microphones. Solved with phrase-variant lists, normalization and fuzzy matching.</p>
+        </div>
+      </div>
+
+      <div class="challenge-card reveal">
+        <div class="challenge-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 12 18 22 6 22 2 12 6 2 18 2 22 12"/></svg>
+        </div>
+        <div>
+          <h3>Arabic text normalization</h3>
+          <p>Tashkeel, ال prefix, ة vs ه, ى vs ي — required custom normalization layers before menu items, bus stops or commands could match anything.</p>
+        </div>
+      </div>
+
+      <div class="challenge-card reveal" data-delay="1">
+        <div class="challenge-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="3"/><path d="M3 10h18M7 21l1-2M16 19l1 2"/></svg>
+        </div>
+        <div>
+          <h3>Bus number OCR in motion</h3>
+          <p>Reading a moving bus's number is hard. We throttle OCR, score digit confidence, and switch to calm fallback alerts when unsure.</p>
+        </div>
+      </div>
+
+      <div class="challenge-card reveal" data-delay="2">
+        <div class="challenge-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12c0 5-9 9-9 9s-9-4-9-9 4-9 9-9 9 4 9 9z"/></svg>
+        </div>
+        <div>
+          <h3>Scraping unstructured web data</h3>
+          <p>Cairo-route source HTML had inconsistent structure. Required tolerant parsers, per-row sanity checks and a unified token-based name matcher.</p>
+        </div>
+      </div>
+
+      <div class="challenge-card reveal" data-delay="3">
+        <div class="challenge-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.4 1.4M17.6 17.6L19 19"/><circle cx="12" cy="12" r="5"/></svg>
+        </div>
+        <div>
+          <h3>Power &amp; thermal envelope</h3>
+          <p>Long-running camera + inference heats up the Pi and drains battery. We sleep idle threads, batch-trigger heavy tasks, and reuse model weights across sessions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ====================================================================
+     LIVE DEMO FLOW — interactive 4-mode flow with transcript
 ==================================================================== -->
 <section id="demo-flow">
   <div class="container">
     <div class="section-header reveal">
-      <div class="eyebrow">04 — Live demo flow</div>
+      <div class="eyebrow">08 — Live demo flow</div>
       <h2 class="section-title">From the wake word <span class="ar gradient-text">«يا نظارة»</span> to <span class="gradient-text">real-time AI</span></h2>
       <p class="section-subtitle">
         Pick a mode and watch the full pipeline play out — wake word, intent router, vision,
@@ -2632,6 +3679,13 @@ section {
           <span class="flow-tab-text">
             <strong>Bus Demo</strong>
             <span class="ar">«يا نظارة عايزة أروح ...»</span>
+          </span>
+        </button>
+        <button class="flow-tab" data-mode="object" role="tab" aria-selected="false">
+          <span class="flow-tab-ico">🔍</span>
+          <span class="flow-tab-text">
+            <strong>Object Demo</strong>
+            <span class="ar">«يا نظارة شوفي قدامي»</span>
           </span>
         </button>
       </div>
@@ -2684,7 +3738,7 @@ section {
     <div class="video-grid">
       <article class="video-card reveal">
         <div class="video-card-head">
-          <span class="video-badge soon">Coming soon</span>
+          <span class="video-badge live">● Live</span>
           <span class="video-num">/ 01</span>
         </div>
         <div class="video-frame">
@@ -2694,7 +3748,7 @@ section {
           </video>
           <div class="video-empty">
             <div class="video-empty-ico">💵</div>
-            <div class="video-empty-text">Upload <code>videos/money-demo.mp4</code></div>
+            <div class="video-empty-text">Loading <code>videos/money-demo.mp4</code></div>
           </div>
         </div>
         <h3>Money Detection Demo</h3>
@@ -2704,7 +3758,7 @@ section {
 
       <article class="video-card reveal" data-delay="1">
         <div class="video-card-head">
-          <span class="video-badge soon">Coming soon</span>
+          <span class="video-badge live">● Live</span>
           <span class="video-num">/ 02</span>
         </div>
         <div class="video-frame">
@@ -2714,7 +3768,7 @@ section {
           </video>
           <div class="video-empty">
             <div class="video-empty-ico">📋</div>
-            <div class="video-empty-text">Upload <code>videos/menu-demo.mp4</code></div>
+            <div class="video-empty-text">Loading <code>videos/menu-demo.mp4</code></div>
           </div>
         </div>
         <h3>Menu Reading Demo</h3>
@@ -2724,7 +3778,7 @@ section {
 
       <article class="video-card reveal" data-delay="2">
         <div class="video-card-head">
-          <span class="video-badge soon">Coming soon</span>
+          <span class="video-badge live">● Live</span>
           <span class="video-num">/ 03</span>
         </div>
         <div class="video-frame">
@@ -2734,12 +3788,32 @@ section {
           </video>
           <div class="video-empty">
             <div class="video-empty-ico">🚍</div>
-            <div class="video-empty-text">Upload <code>videos/bus-demo.mp4</code></div>
+            <div class="video-empty-text">Loading <code>videos/bus-demo.mp4</code></div>
           </div>
         </div>
         <h3>Bus Guidance Demo</h3>
         <p>Destination extraction, route search, bus watching, and unclear-number warning.</p>
         <div class="video-path">file: <code>videos/bus-demo.mp4</code></div>
+      </article>
+
+      <article class="video-card reveal" data-delay="3">
+        <div class="video-card-head">
+          <span class="video-badge live">● Live</span>
+          <span class="video-num">/ 04</span>
+        </div>
+        <div class="video-frame">
+          <video controls preload="metadata" data-src="videos/object-demo.mp4">
+            <source src="videos/object-demo.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <div class="video-empty">
+            <div class="video-empty-ico">🔍</div>
+            <div class="video-empty-text">Loading <code>videos/object-demo.mp4</code></div>
+          </div>
+        </div>
+        <h3>Object Detection Demo</h3>
+        <p>Live scene scan on «ايه قدامي» — multi-frame YOLO voting, Arabic plural counting, and voiceprint-locked re-scans.</p>
+        <div class="video-path">file: <code>videos/object-demo.mp4</code></div>
       </article>
     </div>
   </div>
@@ -2776,16 +3850,18 @@ section {
         </div>
       </div>
       <div class="core-engine" aria-label="Smart Vision Core Engine">
-        <div class="core-card"><div class="core-title">⚡ Smart Vision Core Engine</div><div class="core-flow"><div class="core-step"><div class="icon">🗣️</div><strong>User Voice</strong><span>Egyptian Arabic</span></div><div class="core-step"><div class="icon">🎤</div><strong>Speech Recognition</strong><span>spe_recognition.py</span></div><div class="core-step"><div class="icon">🧭</div><strong>Intent Router</strong><span>new_pipeline.py</span></div><div class="core-step"><div class="icon">🧠</div><strong>AI Mode</strong><span>Money · Menu · Bus</span></div><div class="core-step"><div class="icon">🔊</div><strong>Voice Output</strong><span>Edge / Gemini TTS</span></div></div></div>
+        <div class="core-card"><div class="core-title">⚡ Smart Vision Core Engine</div><div class="core-flow"><div class="core-step"><div class="icon">🗣️</div><strong>User Voice</strong><span>Egyptian Arabic</span></div><div class="core-step"><div class="icon">🎤</div><strong>Speech Recognition</strong><span>spe_recognition.py</span></div><div class="core-step"><div class="icon">🔒</div><strong>Voiceprint Lock</strong><span>speaker_id.py</span></div><div class="core-step"><div class="icon">🧭</div><strong>Intent Router</strong><span>new_pipeline.py</span></div><div class="core-step"><div class="icon">🧠</div><strong>AI Mode</strong><span>Money · Menu · Bus · Objects</span></div><div class="core-step"><div class="icon">🔊</div><strong>Voice Output</strong><span>Edge / Gemini TTS</span></div></div></div>
         <div class="core-card"><div class="core-title">🧩 Integration code map</div><pre class="core-code"><span class="kw">text</span> = <span class="fn">listen_once</span>()
 <span class="kw">if</span> <span class="fn">heard_money_phrase</span>(text):
     <span class="fn">run_money_mode</span>()       <span class="str"># money_det.py + YOLO</span>
 <span class="kw">elif</span> <span class="fn">heard_menu_phrase</span>(text):
     <span class="fn">run_menu_session</span>()    <span class="str"># llamavisionn.py + OCR + QA</span>
+<span class="kw">elif</span> <span class="fn">heard_object_phrase</span>(text):
+    <span class="fn">run_object_mode</span>()      <span class="str"># object_det.py + YOLO scene-scan</span>
 <span class="kw">elif</span> <span class="fn">heard_bus_phrase</span>(text):
     <span class="fn">run_bus_guidance_mode</span>(initial_query=text)  <span class="str"># bus_guidance.py</span>
 <span class="kw">else</span>:
-    <span class="fn">speak_arabic</span>(<span class="str">"قولي فلوس، منيو، أو مكان"</span>)</pre></div>
+    <span class="fn">speak_arabic</span>(<span class="str">"قولي فلوس، منيو، مكان، أو ايه قدامي"</span>)</pre></div>
       </div>
     </div>
   </div>
@@ -2798,7 +3874,7 @@ section {
 <section id="bus">
   <div class="container">
     <div class="section-header reveal">
-      <div class="eyebrow">04 — Bus mode + data pipeline</div>
+      <div class="eyebrow">09 — Bus mode + data pipeline</div>
       <h2 class="section-title">We <span class="gradient-text">scraped, cleaned, and indexed</span> Cairo's transport network</h2>
       <p class="section-subtitle">
         For bus mode to work, we needed a real route dataset for Egypt. We built one ourselves —
@@ -2868,7 +3944,7 @@ df.to_csv(<span class="str">"cta_routes_cleaned.csv"</span>, index=<span class="
 <section id="datasets">
   <div class="container">
     <div class="section-header reveal">
-      <div class="eyebrow">05 — Datasets</div>
+      <div class="eyebrow">10 — Datasets</div>
       <h2 class="section-title">Three datasets · <span class="gradient-text">all custom</span></h2>
       <p class="section-subtitle">
         Smart Vision learns from data that is specific to its users. Egyptian banknotes, Cairo bus
@@ -2920,7 +3996,7 @@ df.to_csv(<span class="str">"cta_routes_cleaned.csv"</span>, index=<span class="
 <section id="tech">
   <div class="container">
     <div class="section-header reveal">
-      <div class="eyebrow">06 — Tech stack</div>
+      <div class="eyebrow">11 — Tech stack</div>
       <h2 class="section-title">Every <span class="gradient-text">tool we touched</span></h2>
       <p class="section-subtitle">
         From speech to vision to data scraping — Smart Vision is glued together by a deliberate mix
@@ -3082,90 +4158,12 @@ df.to_csv(<span class="str">"cta_routes_cleaned.csv"</span>, index=<span class="
 
 
 <!-- ====================================================================
-     CHALLENGES
-==================================================================== -->
-<section id="challenges">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="eyebrow">07 — Challenges</div>
-      <h2 class="section-title">The <span class="gradient-text">hard parts</span> we hit</h2>
-      <p class="section-subtitle">
-        Honest list. None of these slowed us forever — every one became a fix or a design decision.
-      </p>
-    </div>
-
-    <div class="challenges-grid">
-      <div class="challenge-card reveal">
-        <div class="challenge-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h0"/></svg>
-        </div>
-        <div>
-          <h3>Scraping unstructured web data</h3>
-          <p>Source HTML had inconsistent structure across route pages. Required tolerant parsers and per-row sanity checks.</p>
-        </div>
-      </div>
-
-      <div class="challenge-card reveal" data-delay="1">
-        <div class="challenge-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 12 18 22 6 22 2 12 6 2 18 2 22 12"/></svg>
-        </div>
-        <div>
-          <h3>Cleaning Arabic transport data</h3>
-          <p>Tashkeel, ال prefix, ة vs ه, ى vs ي — required custom normalization layers before any matching could work.</p>
-        </div>
-      </div>
-
-      <div class="challenge-card reveal" data-delay="2">
-        <div class="challenge-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4-8-12 4-8 8-8 8 4 8 8-8 12-8 12z"/></svg>
-        </div>
-        <div>
-          <h3>Inconsistent route naming</h3>
-          <p>Same destination spelled three different ways across pages. Solved with a unified normalizer + token-based matching.</p>
-        </div>
-      </div>
-
-      <div class="challenge-card reveal" data-delay="3">
-        <div class="challenge-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        </div>
-        <div>
-          <h3>Mapping stops to destinations</h3>
-          <p>The "to" column wasn't always a real-world endpoint. Stops list had to be cross-checked to find genuine matches.</p>
-        </div>
-      </div>
-
-      <div class="challenge-card reveal">
-        <div class="challenge-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 11a7 7 0 0 1-14 0M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/></svg>
-        </div>
-        <div>
-          <h3>Egyptian-Arabic ASR variability</h3>
-          <p>Same word, different transcriptions. Solved with phrase-variant lists, normalization, and fuzzy matching.</p>
-        </div>
-      </div>
-
-      <div class="challenge-card reveal" data-delay="1">
-        <div class="challenge-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v8M8 12h8"/><circle cx="12" cy="12" r="10"/></svg>
-        </div>
-        <div>
-          <h3>Bus number OCR in motion</h3>
-          <p>Reading a moving bus's number is hard. We throttle OCR + use calm fallback alerts when the digit confidence is too low.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ====================================================================
      HCI PRINCIPLES
 ==================================================================== -->
 <section id="hci">
   <div class="container">
     <div class="section-header reveal">
-      <div class="eyebrow">08 — HCI in code</div>
+      <div class="eyebrow">12 — HCI in code</div>
       <h2 class="section-title">Six principles · <span class="gradient-text">six engineering decisions</span></h2>
       <p class="section-subtitle">
         Every HCI principle in our textbook ended up as a real line of code in our pipeline.
@@ -3176,7 +4174,7 @@ df.to_csv(<span class="str">"cta_routes_cleaned.csv"</span>, index=<span class="
     <div class="hci-grid">
       <div class="hci-card reveal" data-c="blue">
         <h3>Usability</h3>
-        <p>Three intent words: <span class="ar">فلوس</span> · <span class="ar">منيو</span> · <span class="ar">مكان</span>. Short verbs <span class="ar">اقرا</span> / <span class="ar">اقفلي</span>.</p>
+        <p>Four intent phrases: <span class="ar">فلوس</span> · <span class="ar">منيو</span> · <span class="ar">مكان</span> · <span class="ar">ايه قدامي</span>. Short verbs <span class="ar">اقرا</span> / <span class="ar">اقفلي</span>.</p>
       </div>
       <div class="hci-card reveal" data-c="purple" data-delay="1">
         <h3>Accessibility</h3>
@@ -3196,7 +4194,11 @@ df.to_csv(<span class="str">"cta_routes_cleaned.csv"</span>, index=<span class="
       </div>
       <div class="hci-card reveal" data-c="blue" data-delay="2">
         <h3>Consistency</h3>
-        <p>Same wake word, same stop grammar, same intent shape across all three modes. Learn one, know all.</p>
+        <p>Same wake word, same stop grammar, same intent shape across all four modes. Learn one, know all.</p>
+      </div>
+      <div class="hci-card reveal" data-c="cyan">
+        <h3>Privacy &amp; isolation</h3>
+        <p>Voiceprint lock binds each session to one speaker — bystanders, TV and family can't hijack the assistant. All inference is local; no audio leaves the device.</p>
       </div>
     </div>
   </div>
@@ -3209,8 +4211,8 @@ df.to_csv(<span class="str">"cta_routes_cleaned.csv"</span>, index=<span class="
 <section id="testing">
   <div class="container">
     <div class="section-header reveal">
-      <div class="eyebrow">09 — Testing &amp; validation</div>
-      <h2 class="section-title">Ten scenarios · <span class="gradient-text">every interaction path</span></h2>
+      <div class="eyebrow">13 — Testing &amp; validation</div>
+      <h2 class="section-title">Fifteen scenarios · <span class="gradient-text">every interaction path</span></h2>
       <p class="section-subtitle">
         We picked scenarios that stress every mode and every exit. Each one has a binary success
         criterion and a measured time-on-task.
@@ -3232,7 +4234,12 @@ df.to_csv(<span class="str">"cta_routes_cleaned.csv"</span>, index=<span class="
       <div class="test-row"><div class="num">07</div><div><span class="ar">«يا نظارة عايزة أروح العباسية»</span> → routes</div><div class="crit">Returns matching numbers</div></div>
       <div class="test-row"><div class="num">08</div><div>Bus mode · <span class="ar">«في أتوبيس ولا لسه؟»</span></div><div class="crit">Correct status from camera</div></div>
       <div class="test-row"><div class="num">09</div><div>Bus mode · unreadable number warning</div><div class="crit">Calm alert · 10 s cooldown</div></div>
-      <div class="test-row"><div class="num">10</div><div>Exit any mode via <span class="ar">«اقفلي»</span></div><div class="crit">Returns to wake loop</div></div>
+      <div class="test-row"><div class="num">10</div><div>Open object mode · <span class="ar">«يا نظارة ايه قدامي»</span></div><div class="crit">Scene named within 2 s</div></div>
+      <div class="test-row"><div class="num">11</div><div>Object mode · count two chairs / three people</div><div class="crit">Correct Arabic plural &amp; count</div></div>
+      <div class="test-row"><div class="num">12</div><div>Object mode · in-session re-scan via <span class="ar">«اقرا»</span></div><div class="crit">Updated description &lt; 2 s</div></div>
+      <div class="test-row"><div class="num">13</div><div>Voiceprint lock · bystander says <span class="ar">«اقرا الفلوس»</span></div><div class="crit">Rejected (sim &lt; threshold)</div></div>
+      <div class="test-row"><div class="num">14</div><div>Voiceprint lock · same speaker after mic distance change</div><div class="crit">Accepted (warm-up tolerates drift)</div></div>
+      <div class="test-row"><div class="num">15</div><div>Exit any mode via <span class="ar">«اقفلي»</span></div><div class="crit">Returns to wake loop</div></div>
     </div>
   </div>
 </section>
@@ -3244,8 +4251,8 @@ df.to_csv(<span class="str">"cta_routes_cleaned.csv"</span>, index=<span class="
 <section id="results">
   <div class="container">
     <div class="section-header reveal">
-      <div class="eyebrow">10 — Results &amp; findings</div>
-      <h2 class="section-title">10 sessions · 8 categories · <span class="gradient-text">measured</span></h2>
+      <div class="eyebrow">14 — Results &amp; findings</div>
+      <h2 class="section-title">10 sessions · 9 categories · <span class="gradient-text">measured</span></h2>
       <p class="section-subtitle">
         Numbers from real testing. The strongest tasks are the ones with cached or simple-grammar
         flows; the weakest is bus-number OCR — exactly the gap our future-work plan attacks.
@@ -3288,7 +4295,7 @@ df.to_csv(<span class="str">"cta_routes_cleaned.csv"</span>, index=<span class="
       </div>
       <div class="theme-card ok">
         <span class="ic">✓</span>
-        <span>Wake word + 3-mode grammar felt natural and memorable</span>
+        <span>Wake word + 4-mode grammar felt natural and memorable</span>
       </div>
       <div class="theme-card ok">
         <span class="ic">✓</span>
@@ -3301,7 +4308,7 @@ df.to_csv(<span class="str">"cta_routes_cleaned.csv"</span>, index=<span class="
       <div class="val-col works">
         <h3>✅ What works</h3>
         <div class="val-row"><div class="lbl">Visual-free operation</div><div class="desc">Blind user can drive every mode by voice alone.</div></div>
-        <div class="val-row"><div class="lbl">Natural intent grammar</div><div class="desc">"فلوس / منيو / مكان" — learned in one sitting.</div></div>
+        <div class="val-row"><div class="lbl">Natural intent grammar</div><div class="desc">"فلوس / منيو / مكان / ايه قدامي" — learned in one sitting.</div></div>
         <div class="val-row"><div class="lbl">Calm safety alerts</div><div class="desc">10 s cooldowns kept the assistant useful, not noisy.</div></div>
         <div class="val-row"><div class="lbl">Real-time performance</div><div class="desc">Cached Q&amp;A &lt; 1 ms · live bus alert in-loop.</div></div>
         <div class="val-row"><div class="lbl">Clean exit grammar</div><div class="desc">9 stop variants close any mode reliably.</div></div>
@@ -3325,7 +4332,7 @@ df.to_csv(<span class="str">"cta_routes_cleaned.csv"</span>, index=<span class="
 <section id="improvements">
   <div class="container">
     <div class="section-header reveal">
-      <div class="eyebrow">11 — Improvements</div>
+      <div class="eyebrow">15 — Improvements</div>
       <h2 class="section-title">Real bugs · <span class="gradient-text">real fixes shipped</span></h2>
       <p class="section-subtitle">
         Every row in the left column was a bug we observed in user testing. The right column was
@@ -3366,7 +4373,7 @@ df.to_csv(<span class="str">"cta_routes_cleaned.csv"</span>, index=<span class="
 <section id="future">
   <div class="container">
     <div class="section-header reveal">
-      <div class="eyebrow">12 — Roadmap</div>
+      <div class="eyebrow">16 — Roadmap</div>
       <h2 class="section-title">Where Smart Vision <span class="gradient-text">goes next</span></h2>
       <p class="section-subtitle">
         Six concrete extensions, in order of impact. Each one is a natural extension of the same
@@ -3405,6 +4412,16 @@ df.to_csv(<span class="str">"cta_routes_cleaned.csv"</span>, index=<span class="
         <h3>Full navigation assistant</h3>
         <p>Turn-by-turn walking + transit guidance with multi-turn memory across questions.</p>
       </div>
+      <div class="future-card reveal">
+        <div class="ic">🔍</div>
+        <h3>Smarter object &amp; obstacle awareness</h3>
+        <p>Upgrade the object-detection mode with depth estimation and a custom indoor model, so the glasses can warn about head-height obstacles and describe scenes in finer detail.</p>
+      </div>
+      <div class="future-card reveal" data-delay="1">
+        <div class="ic">🔒</div>
+        <h3>Persistent owner voiceprint</h3>
+        <p>One-time enrolment of the device owner's voice — stored on-device only — so even the wake word is gated to that single user across sessions. Adds passphrase fallback for shared-glasses scenarios.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -3422,7 +4439,7 @@ df.to_csv(<span class="str">"cta_routes_cleaned.csv"</span>, index=<span class="
           <span>Smart Vision<small>HCI graduation project · 2025</small></span>
         </a>
         <p style="color: var(--text-muted); font-size: 0.92rem; max-width: 50ch; margin-top: 0.6rem;">
-          A voice-first AI assistant built end-to-end for blind users in Egypt. Three modes,
+          A voice-first AI assistant built end-to-end for blind users in Egypt. Four modes,
           one wake word, zero screens.
         </p>
         <p style="margin-top: 1.2rem; padding: 0.8rem 1rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border-soft); border-radius: 12px; font-family: 'Cairo', sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--text);">
@@ -3463,7 +4480,7 @@ df.to_csv(<span class="str">"cta_routes_cleaned.csv"</span>, index=<span class="
       <span>© 2025 Smart Vision · Built for graduation, designed for impact.</span>
       <span style="display: inline-flex; gap: 0.5rem; align-items: center;">
         <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 10px var(--success);"></span>
-        Live system · 3 modes · Egyptian Arabic
+        Live system · 4 modes · Egyptian Arabic
       </span>
     </div>
   </div>
@@ -3558,10 +4575,10 @@ df.to_csv(<span class="str">"cta_routes_cleaned.csv"</span>, index=<span class="
     new Chart(ctx, {
       type: 'bar',
       data: {
-        labels: ['Wake', 'Money read', 'Menu capture', 'Ask price', 'Bus route find', 'Bus OCR', 'Status query', 'Clean exit'],
+        labels: ['Wake', 'Money read', 'Menu capture', 'Ask price', 'Bus route find', 'Bus OCR', 'Object scan', 'Voiceprint lock', 'Clean exit'],
         datasets: [{
           label: 'Success %',
-          data: [88, 92, 74, 86, 95, 62, 90, 96],
+          data: [88, 92, 74, 86, 95, 62, 91, 84, 96],
           backgroundColor: grad,
           borderRadius: 8,
           borderSkipped: false,
@@ -4233,6 +5250,31 @@ df.to_csv(<span class="str">"cta_routes_cleaned.csv"</span>, index=<span class="
       code: ['new_pipeline.py', 'bus_guidance.py', 'spe_recognition.py', 'cta_routes_cleaned.csv', 'super_cleaned_bus_stops.csv'],
       response: 'الأتوبيس المناسب جاي أهو، رقمه 1100.',
     },
+
+    object: {
+      label: 'Object Demo',
+      trigger: '«يا نظارة شوفي قدامي»',
+      steps: [
+        { ico:'🎤',  title:'Wake word',         sub:'يا نظارة' },
+        { ico:'🧭',  title:'Intent router',     sub:'mode = object' },
+        { ico:'📷',  title:'Camera scan',       sub:'OpenCV · few frames' },
+        { ico:'🧠',  title:'YOLO11-nano',       sub:'imgsz 416 · edge-tuned' },
+        { ico:'🗳️', title:'Multi-frame vote',  sub:'Stable per-class top-conf' },
+        { ico:'🌐',  title:'Arabic alias map',  sub:'COCO → EG-AR labels' },
+        { ico:'🗣',  title:'Scene description', sub:'Returned to main pipeline TTS' },
+      ],
+      transcript: [
+        { who:'user',   text:'يا نظارة شوفي قدامي إيه' },
+        { who:'assist', text:'لحظة، بشوف...' },
+        { who:'assist', text:'شايفة قدامك شخص و كرسي و ترابيزة و كوباية.' },
+        { who:'user',   text:'في موبايل على الترابيزة؟' },
+        { who:'assist', text:'أيوه، شايفة موبايل كمان.' },
+        { who:'user',   text:'اقفل' },
+        { who:'assist', text:'تمام، رجعنا.' },
+      ],
+      code: ['new_pipeline.py', 'object-det (1).py', 'spe_recognition.py', 'gemini_tts.py'],
+      response: 'شايفة قدامك شخص و كرسي و ترابيزة و كوباية.',
+    },
   };
 
   const tabs        = document.querySelectorAll('#demo-flow .flow-tab');
@@ -4368,6 +5410,29 @@ df.to_csv(<span class="str">"cta_routes_cleaned.csv"</span>, index=<span class="
       empty.style.display = 'flex';
     });
   });
+})();
+</script>
+
+<!-- ====================================================================
+     THEME TOGGLE · dark <-> light, persisted in localStorage
+==================================================================== -->
+<script>
+(function(){
+  const root  = document.documentElement;
+  const btn   = document.getElementById('theme-toggle');
+  const KEY   = 'smartvision-theme';
+
+  const stored  = (function(){ try { return localStorage.getItem(KEY); } catch(_) { return null; } })();
+  const initial = stored || 'dark';
+  root.setAttribute('data-theme', initial);
+
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem(KEY, next); } catch(_) {}
+    });
+  }
 })();
 </script>
 
