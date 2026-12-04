@@ -110,6 +110,6 @@ Glasses: الأتوبيس المناسب جاي أهو، رقمه …
 ## Author
 
 **Ahmed Ashraf AbdelTawab**, AI Engineer
-[LinkedIn](https://www.linkedin.com/in/ahmed-ashraf-aa00b5304) · [Kaggle](https://www.kaggle.com/ahmedashraf299) · [GitHub](https://github.com/ahmedashrafabdeltawab)
+[LinkedIn](https://www.linkedin.com/in/ahmed-ashraf-ai) · [Kaggle](https://www.kaggle.com/ahmedashraf299) · [GitHub](https://github.com/ahmedashrafabdeltawab)
 
 Licensed under the [MIT License](LICENSE).
